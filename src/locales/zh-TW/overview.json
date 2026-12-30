@@ -416,7 +416,7 @@
   "runtimePulse": {
     "title": "執行時脈搏",
     "hint": "推論執行時回報的即時請求與權杖指標。",
-    "updated": "{{age}} 前更新",
+    "sampled": "取樣於 {{age}} 前",
     "cadence": "每 {{seconds}} 秒輪詢",
     "status": {
       "live": "即時",

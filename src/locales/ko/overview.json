@@ -416,7 +416,7 @@
   "runtimePulse": {
     "title": "런타임 펄스",
     "hint": "추론 런타임이 보고하는 실시간 요청 및 토큰 지표.",
-    "updated": "{{age}} 전 업데이트",
+    "sampled": "{{age}} 전 샘플링",
     "cadence": "{{seconds}}초마다 폴링",
     "status": {
       "live": "실시간",

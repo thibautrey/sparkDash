@@ -416,7 +416,7 @@
   "runtimePulse": {
     "title": "运行时脉搏",
     "hint": "推理运行时上报的实时请求与令牌指标。",
-    "updated": "{{age}} 前更新",
+    "sampled": "采样于 {{age}} 前",
     "cadence": "每 {{seconds}} 秒轮询",
     "status": {
       "live": "实时",

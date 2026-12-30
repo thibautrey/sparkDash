@@ -329,7 +329,7 @@ export function RuntimePulsePanel() {
             {statusText[overall]}
           </span>
           {telemetry.available && ageMs !== null ? (
-            <span className="rp-updated">{t("runtimePulse.updated", { age: formatAge(ageMs) })}</span>
+            <span className="rp-updated">{t("runtimePulse.sampled", { age: formatAge(ageMs) })}</span>
           ) : null}
           <span className="rp-cadence">{t("runtimePulse.cadence", { seconds: RUNTIME_POLL_MS / 1000 })}</span>
         </div>

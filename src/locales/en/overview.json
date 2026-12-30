@@ -416,7 +416,7 @@
   "runtimePulse": {
     "title": "Runtime pulse",
     "hint": "Live request and token metrics reported by the inference runtimes.",
-    "updated": "Updated {{age}} ago",
+    "sampled": "Sampled {{age}} ago",
     "cadence": "polls every {{seconds}}s",
     "status": {
       "live": "Live",

@@ -114,7 +114,7 @@ describe("RuntimePulsePanel", () => {
 
     expect(text).toContain("Runtime pulse");
     expect(text).toContain("Live");
-    expect(text).toContain("Updated 2s ago");
+    expect(text).toContain("Sampled 2s ago");
     expect(text).toContain("polls every 5s");
     expect(text).toContain("deepseek-v4.1-flash");
     expect(text).toContain("Spark DeepSeek TP2");
@@ -257,7 +257,7 @@ describe("RuntimePulsePanel", () => {
     expect(container.querySelector(".rp-card--stale")).not.toBeNull();
     expect(container.textContent).toContain("Connection lost — showing the last sample received. Readings may be out of date.");
     expect(container.textContent).toContain("184 tok/s");
-    expect(container.textContent).toContain("Updated ");
+    expect(container.textContent).toContain("Sampled ");
 
     const fresh = liveTelemetry({ "external:remote-f5c4b8c45158": metrics({ sampledAt: iso(5_000), decodeTokensPerSecond: 205 }) }, iso(5_000));
     fetchTelemetry.mockResolvedValueOnce(fresh);
@@ -276,7 +276,7 @@ describe("RuntimePulsePanel", () => {
     await flush();
     expect(container.querySelector(".rp-status--stale")).not.toBeNull();
     expect(container.querySelector(".rp-card--stale")).not.toBeNull();
-    expect(container.textContent).toContain("Updated 45s ago");
+    expect(container.textContent).toContain("Sampled 45s ago");
     expect(container.querySelector(".rp-notice")).toBeNull();
   });
 
