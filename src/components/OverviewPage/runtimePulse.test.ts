@@ -298,9 +298,17 @@ describe("recent request attribution", () => {
       recent({ outcome: null, status: 503 }),
       recent({ outcome: "mystery" }),
     ]);
-    expect(stats).toMatchObject({ total: 5, ok: 2, failed: 2, cancelled: 1, cacheSamples: 2 });
-    expect(stats.successRate).toBeCloseTo(0.4);
+    expect(stats).toMatchObject({ total: 4, ok: 2, failed: 2, cancelled: 1, cacheSamples: 2 });
+    expect(stats.successRate).toBeCloseTo(0.5);
     expect(stats.cacheReuse).toBeCloseTo(1250 / 1500);
+  });
+
+  it("does not turn client cancellations into a failing success rate", () => {
+    const stats = summarizeRecent([
+      recent({ outcome: "cancelled", status: null, inputTokens: null, cachedTokens: null }),
+      recent({ outcome: "cancelled", status: null, inputTokens: null, cachedTokens: null }),
+    ]);
+    expect(stats).toMatchObject({ total: 0, ok: 0, failed: 0, cancelled: 2, successRate: null, cacheReuse: null, cacheSamples: 0 });
   });
 
   it("keeps unknown stats null instead of inventing a zero rate", () => {

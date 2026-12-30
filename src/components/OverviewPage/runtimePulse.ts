@@ -52,11 +52,12 @@ export interface RuntimeSeriesBucket {
 export type RuntimeSeriesStore = Record<string, RuntimeSeriesBucket>;
 
 export interface RuntimeRecentStats {
+  /** Recognised completed requests: ok + failed. Cancellations are not failures. */
   total: number;
   ok: number;
   failed: number;
   cancelled: number;
-  /** ok / total over recognised recent outcomes; null when there are none. */
+  /** ok / total over completed recent requests; null when there are none. */
   successRate: number | null;
   /** Sum(cached) / Sum(input) over recent entries with token usage; null when none. */
   cacheReuse: number | null;
@@ -277,8 +278,9 @@ export function summarizeRecent(matched: RuntimeRecentRequest[]): RuntimeRecentS
       failed += 1;
       total += 1;
     } else if (outcome === "cancelled") {
+      // Client cancellations (e.g. short embedding timeouts) stay out of the
+      // success ratio: they are neither completions nor engine failures.
       cancelled += 1;
-      total += 1;
     }
 
     // Prompt-cache reuse describes successful generations only; failed,
