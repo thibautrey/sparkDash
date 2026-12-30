@@ -281,6 +281,9 @@ export function summarizeRecent(matched: RuntimeRecentRequest[]): RuntimeRecentS
       total += 1;
     }
 
+    // Prompt-cache reuse describes successful generations only; failed,
+    // cancelled or unrecognised entries never contribute token denominators.
+    if (outcome !== "ok") continue;
     if (
       request.inputTokens !== null &&
       request.inputTokens > 0 &&
@@ -387,8 +390,7 @@ export function formatRequestsPerSecond(value: number | null | undefined): strin
   if (value === null || value === undefined || !Number.isFinite(value) || value < 0) return "—";
   if (value === 0) return "0";
   if (value < 0.01) return "<0.01";
-  if (value < 1) return trimFixed(value.toFixed(2));
-  if (value < 10) return trimFixed(value.toFixed(1));
+  if (value < 100) return trimFixed(value.toFixed(value < 1 ? 2 : 1));
   if (value < 10_000) return Math.round(value).toLocaleString("en-US");
   return formatTokensCompact(value);
 }

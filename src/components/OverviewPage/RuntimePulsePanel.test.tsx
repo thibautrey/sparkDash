@@ -80,9 +80,9 @@ function recent(overrides: Partial<RuntimeRecentRequest> = {}): RuntimeRecentReq
 
 const ACTIVITY: RuntimeActivityPayload = {
   pools: POOLS,
+  // Mirrors the live mix: mostly successful cached generations, with a failed request in the recent window.
   recent: [
-    recent(),
-    recent(),
+    ...Array.from({ length: 9 }, () => recent()),
     recent({ outcome: "failed", status: null, inputTokens: null, cachedTokens: null }),
   ],
 };
@@ -122,8 +122,8 @@ describe("RuntimePulsePanel", () => {
     expect(text).toContain("19.1k tok/s");
     expect(text).toContain("measuring…");
     expect(text).toContain("33% · 9 active · 0 queued");
-    expect(text).toContain("90% reused · 2 recent");
-    expect(text).toContain("67% ok · 2 of 3 recent");
+    expect(text).toContain("90% reused · 9 recent");
+    expect(text).toContain("90% ok · 9 of 10 recent");
     expect(text).toContain("2.5 s / 10m 40s");
     expect(text).toContain("150 ms / 400 ms");
     expect(text).toContain("8m 0s");
@@ -132,7 +132,7 @@ describe("RuntimePulsePanel", () => {
     expect(text).toContain("67.7k");
 
     const warn = container.querySelector(".rp-row__reading.is-warn");
-    expect(warn?.textContent).toBe("67% ok · 2 of 3 recent");
+    expect(warn?.textContent).toBe("90% ok · 9 of 10 recent");
     // Two healthy ratio bars (KV cache, prompt cache) are quiet gray; success is amber-tinted.
     expect(container.querySelectorAll(".rp-meter--normal .rp-meter__fill")).toHaveLength(2);
     expect(container.querySelectorAll(".rp-meter--warn .rp-meter__fill")).toHaveLength(1);
@@ -200,7 +200,11 @@ describe("RuntimePulsePanel", () => {
     expect(local.textContent).toContain("0 tok/s");
     expect(local.textContent).toContain("0% · 0 active · 0 queued");
     expect(local.textContent).toContain("— · no recent usage");
-    expect(local.querySelectorAll(".rp-meter__fill")).toHaveLength(3);
+    // Measured zero still draws a 0% KV fill; recent cache/success stay unknown because no local request was sampled.
+    const localFill = local.querySelector<HTMLElement>(".rp-meter__fill")!;
+    expect(local.querySelectorAll(".rp-meter__fill")).toHaveLength(1);
+    expect(localFill.style.width).toBe("0%");
+    expect(local.querySelectorAll(".rp-meter--unknown")).toHaveLength(2);
 
     const unknownCard = cards.find((card) => card.getAttribute("aria-label") === "external:unknown")!;
     expect(unknownCard.textContent).toContain("—");
