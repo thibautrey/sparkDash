@@ -10,6 +10,8 @@
 
 export const RUNTIME_TELEMETRY_PATH = "/api/v1/telemetry";
 export const RUNTIME_ACTIVITY_PATH = "/api/v1/inference/activity";
+/** A stalled scrape must not pin the poll loop or leave stale readings marked live. */
+const RUNTIME_FETCH_TIMEOUT_MS = 10_000;
 
 export type RuntimeSourceErrorKind = "unsupported" | "unreachable" | "invalid";
 
@@ -211,7 +213,11 @@ export function normalizeRuntimeActivity(raw: unknown): RuntimeActivityPayload |
 async function fetchJson(path: string): Promise<unknown> {
   let response: Response;
   try {
-    response = await fetch(path, { headers: { Accept: "application/json" }, cache: "no-store" });
+    response = await fetch(path, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(RUNTIME_FETCH_TIMEOUT_MS),
+    });
   } catch {
     throw new RuntimeSourceError("unreachable");
   }
