@@ -412,5 +412,39 @@
     "upsBypass": "旁路供電 — 沒有電池保護",
     "upsUnknown": "未知"
   },
-  "dashboardTitle": "sparkDash — 多台 DGX Spark 監控儀表板"
+  "dashboardTitle": "sparkDash — 多台 DGX Spark 監控儀表板",
+  "runtimePulse": {
+    "title": "執行時脈搏",
+    "hint": "推論執行時回報的即時請求與權杖指標。",
+    "updated": "{{age}} 前更新",
+    "cadence": "每 {{seconds}} 秒輪詢",
+    "status": {
+      "live": "即時",
+      "stale": "資料過期",
+      "unavailable": "無法使用",
+      "unknown": "未知"
+    },
+    "unavailable": "執行時遙測無法使用，請求和權杖讀數未知。",
+    "empty": "沒有推論執行時回報。",
+    "connectionLost": "連線中斷——顯示上次收到的樣本，讀數可能已過期。",
+    "runtimeUnavailable": "此執行時未回報，其請求和權杖讀數未知。",
+    "measuring": "測量中…",
+    "decode": "解碼",
+    "prefill": "預填",
+    "requestRate": "請求速率",
+    "kvCache": "KV 快取",
+    "promptCache": "提示快取",
+    "requestSuccess": "請求成功率",
+    "kvReading": "{{usage}} · 活動 {{active}} · 排隊 {{queued}}",
+    "cacheReading": "重用 {{percent}} · 最近 {{count}} 次",
+    "successReading": "成功 {{percent}} · 最近 {{ok}}/{{total}}",
+    "noRecentUsage": "— · 尚無最近用量",
+    "noRecentRequests": "— · 尚無最近請求",
+    "ttft": "首權杖 p50 / p95",
+    "interToken": "權杖間隔 p50 / p95",
+    "requestP95": "請求 p95",
+    "inputTokens": "輸入權杖",
+    "outputTokens": "輸出權杖",
+    "requestsTotal": "請求總數"
+  }
 }

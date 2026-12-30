@@ -9,6 +9,7 @@ import { FleetEnergyCard } from "./FleetEnergyCard";
 import { FleetAlertStrip } from "./FleetAlertStrip";
 import { FleetTokenTotals } from "./FleetTokenTotals";
 import { InferenceTrafficCard } from "./InferenceTrafficCard";
+import { RuntimePulsePanel } from "./RuntimePulsePanel";
 import { FleetKpis, type KpiVisibility } from "./FleetKpis";
 import { ACTIVITY_ID, ENERGY_ID, TOKENS_ID } from "../../constants";
 import { SparkCard } from "./SparkCard";
@@ -321,6 +322,8 @@ export function OverviewPage({
         alertsEnabled={alertsEnabled}
         serverAlerts={serverAlerts}
       />
+
+      <RuntimePulsePanel />
 
       {showOverviewSearch ? (
         <div className="ov-search" role="search" aria-label={t("page.filters.aria")}>

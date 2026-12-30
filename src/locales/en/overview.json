@@ -412,5 +412,39 @@
     "upsOffline": "UPS output off",
     "upsBypass": "On bypass — no battery protection",
     "upsUnknown": "Unknown"
+  },
+  "runtimePulse": {
+    "title": "Runtime pulse",
+    "hint": "Live request and token metrics reported by the inference runtimes.",
+    "updated": "Updated {{age}} ago",
+    "cadence": "polls every {{seconds}}s",
+    "status": {
+      "live": "Live",
+      "stale": "Stale",
+      "unavailable": "Unavailable",
+      "unknown": "Unknown"
+    },
+    "unavailable": "Runtime telemetry is unavailable. Request and token readings are unknown.",
+    "empty": "No inference runtimes are reporting.",
+    "connectionLost": "Connection lost — showing the last sample received. Readings may be out of date.",
+    "runtimeUnavailable": "This runtime is not reporting. Its request and token readings are unknown.",
+    "measuring": "measuring…",
+    "decode": "Decode",
+    "prefill": "Prefill",
+    "requestRate": "Request rate",
+    "kvCache": "KV cache",
+    "promptCache": "Prompt cache",
+    "requestSuccess": "Request success",
+    "kvReading": "{{usage}} · {{active}} active · {{queued}} queued",
+    "cacheReading": "{{percent}} reused · {{count}} recent",
+    "successReading": "{{percent}} ok · {{ok}} of {{total}} recent",
+    "noRecentUsage": "— · no recent usage",
+    "noRecentRequests": "— · no recent requests",
+    "ttft": "TTFT p50 / p95",
+    "interToken": "Inter-token p50 / p95",
+    "requestP95": "Request p95",
+    "inputTokens": "Input tokens",
+    "outputTokens": "Output tokens",
+    "requestsTotal": "Requests total"
   }
 }

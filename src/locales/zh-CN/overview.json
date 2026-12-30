@@ -412,5 +412,39 @@
     "upsOffline": "UPS 输出关闭",
     "upsBypass": "旁路供电 — 无电池保护",
     "upsUnknown": "未知"
+  },
+  "runtimePulse": {
+    "title": "运行时脉搏",
+    "hint": "推理运行时上报的实时请求与令牌指标。",
+    "updated": "{{age}} 前更新",
+    "cadence": "每 {{seconds}} 秒轮询",
+    "status": {
+      "live": "实时",
+      "stale": "数据过期",
+      "unavailable": "不可用",
+      "unknown": "未知"
+    },
+    "unavailable": "运行时遥测不可用，请求与令牌读数未知。",
+    "empty": "暂无推理运行时上报。",
+    "connectionLost": "连接中断——正在显示上次收到的样本，读数可能已过期。",
+    "runtimeUnavailable": "该运行时未上报，其请求与令牌读数未知。",
+    "measuring": "测量中…",
+    "decode": "解码",
+    "prefill": "预填充",
+    "requestRate": "请求速率",
+    "kvCache": "KV 缓存",
+    "promptCache": "提示缓存",
+    "requestSuccess": "请求成功率",
+    "kvReading": "{{usage}} · 活动 {{active}} · 排队 {{queued}}",
+    "cacheReading": "复用 {{percent}} · 最近 {{count}} 次",
+    "successReading": "成功 {{percent}} · 最近 {{ok}}/{{total}}",
+    "noRecentUsage": "— · 暂无最近用量",
+    "noRecentRequests": "— · 暂无最近请求",
+    "ttft": "首令牌 p50 / p95",
+    "interToken": "令牌间隔 p50 / p95",
+    "requestP95": "请求 p95",
+    "inputTokens": "输入令牌",
+    "outputTokens": "输出令牌",
+    "requestsTotal": "请求总数"
   }
 }
